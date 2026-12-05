@@ -1,0 +1,8 @@
+<form method="POST" action="{{ $product->exists?route('produk.update',$product):route('produk.store') }}">@csrf @if($product->exists)@method('PUT')@endif
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Nama produk</label><input class="form-control" name="name" value="{{ old('name',$product->name) }}" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Kategori</label><select class="form-select" name="category_id" required><option value="">Pilih kategori</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected(old('category_id',$product->category_id)==$category->id)>{{ $category->name }}</option>@endforeach</select></div>
+<div class="col-md-6 mb-3"><label class="form-label">Harga (Rp)</label><input class="form-control" type="number" min="0" step="100" name="price" value="{{ old('price',$product->price) }}" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Stok</label><input class="form-control" type="number" min="0" name="stock" value="{{ old('stock',$product->stock ?? 0) }}" required></div>
+<div class="col-12 mb-3"><label class="form-label">Deskripsi</label><textarea class="form-control" name="description">{{ old('description',$product->description) }}</textarea></div>
+<div class="col-12 mb-3 form-check ms-2"><input class="form-check-input" type="checkbox" name="is_active" value="1" @checked(old('is_active',$product->exists?$product->is_active:true))><label class="form-check-label">Produk aktif</label></div></div>
+<button class="btn btn-primary">Simpan</button> <a class="btn btn-light" href="{{ route('produk.index') }}">Batal</a></form>
